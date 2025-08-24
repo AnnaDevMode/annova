@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Annova</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --royal: #0a2a66;         
+      --deep: #0b1026;          
+      --mid: #183a8a;           
+      --light: #e8f1ff;         
+      --faint: #f6f9ff;         
+      --text: #0f162a;           
+      --muted: #627197;          
+      --gold: #d4af37;           
+      --gold-2: #f0d77b;
+      --shadow: 0 20px 40px rgba(10, 42, 102, 0.15);
+      --radius: 20px;
+      --glass: rgba(255, 255, 255, 0.55);
+      --grid-lines: rgba(12, 32, 80, 0.08);
+    }
+
+
+    html.dark {
+      --royal: #0a2a66;
+      --deep: #050815;
+      --mid: #2549a4;
+      --light: #0b1026;
+      --faint: #0e1633;
+      --text: #e6eaf7;
+      --muted: #a5b0cf;
+      --glass: rgba(8, 16, 45, 0.55);
+      --grid-lines: rgba(255, 255, 255, 0.06);
+      --shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Noto Sans, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--faint) 0%, var(--light) 40%, #ffffff 100%);
+      transition: background 600ms ease, color 300ms ease;
+      overflow-x: hidden;
+    }
+
+    
+    .blueprint-bg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--grid-lines) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(0deg, var(--grid-lines) 1px, transparent 1px) 0 0 / 48px 48px,
+        radial-gradient(1200px 1200px at 100% -10%, rgba(13, 32, 80, 0.15), transparent 60%),
+        radial-gradient(1000px 1000px at -20% 120%, rgba(212, 175, 55, 0.18), transparent 60%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    
+    .bg-glow {
+      position: fixed;
+      inset: -10% -10% auto -10%;
+      height: 70vh;
+      background: radial-gradient(60% 80% at 20% 30%, rgba(212, 175, 55, 0.16), transparent 60%),
+                  radial-gradient(65% 80% at 80% 20%, rgba(10, 42, 102, 0.16), transparent 60%);
+      filter: blur(40px);
+      animation: floatGlow 14s ease-in-out infinite alternate;
+      z-index: -1;
+      pointer-events: none;
+    }
+    @keyframes floatGlow {
+      0% { transform: translateY(0) translateX(0) scale(1); }
+      100% { transform: translateY(24px) translateX(-16px) scale(1.05); }
+    }
+
+    
+#services .title {
+  text-align: center;
+}
+
+
+#services .lead {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+
+#services .tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+
+#services .tile .icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#services .tile .icon svg {
+  width: 48px;
+  height: 48px;
+  fill: #1e3a8a; /* dark royal blue */
+}
+
+
+    
+    header {
+      position: sticky;
+      top: 0; z-index: 50;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.35));
+      border-bottom: 1px solid rgba(12, 32, 80, 0.06);
+    }
+    html.dark header { background: linear-gradient(180deg, rgba(12,16,45,0.8), rgba(12,16,45,0.4)); border-bottom-color: rgba(255,255,255,0.06); }
+
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; }
+
+    .logo {
+      display: flex; align-items: baseline; gap: 10px; text-decoration: none;
+    }
+    .logo-mark { font-family: Cinzel, serif; font-weight: 900; letter-spacing: 6px; font-size: 24px; color: var(--royal); }
+    .logo-sub { font-family: Cinzel, serif; color: var(--gold); font-weight: 600; letter-spacing: 3px; font-size: 12px; }
+
+    nav a { text-decoration: none; color: var(--text); opacity: 0.86; padding: 10px 14px; border-radius: 999px; transition: 200ms ease; }
+    nav a:hover { background: rgba(10,42,102,0.06); }
+    html.dark nav a:hover { background: rgba(255,255,255,0.06); }
+
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .btn { padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(12,32,80,0.12); background: white; box-shadow: var(--shadow); color: var(--royal); font-weight: 600; letter-spacing: .3px; cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease; }
+    .btn:hover { transform: translateY(-1px); }
+    html.dark .btn { background: #0d1536; border-color: rgba(255,255,255,0.12); color: #e8eeff; }
+
+    .icon-btn { width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(12,32,80,0.12); background: white; display: grid; place-items: center; cursor: pointer; }
+    html.dark .icon-btn { background: #0d1536; border-color: rgba(255,255,255,0.12); }
+
+   
+    .hero { position: relative; padding: clamp(64px, 8vw, 120px) 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .headline { font-family: Cinzel, serif; font-weight: 900; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.04; letter-spacing: 1.5px; margin: 0 0 16px; color: var(--deep); }
+    html.dark .headline { color: #f3f6ff; }
+    .subhead { margin: 0 0 26px; font-size: clamp(15px, 1.5vw, 18px); color: var(--muted); max-width: 60ch; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta-primary { background: linear-gradient(135deg, var(--royal), var(--mid)); color: white; border: none; }
+    .cta-primary .dot { width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 6px rgba(212,175,55,0.16); }
+    .cta-ghost { background: transparent; border: 1px solid rgba(12,32,80,0.18); color: var(--royal); }
+    html.dark .cta-ghost { color: #e8eeff; border-color: rgba(255,255,255,0.18); }
+
+  
+    .stack { position: relative; height: clamp(280px, 46vw, 520px); perspective: 1200px; }
+    .panel {
+      position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden; transform-style: preserve-3d;
+      border: 1px solid rgba(12,32,80,0.12); box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28));
+      animation: layerFloat 14s ease-in-out infinite;
+    }
+    html.dark .panel { background: linear-gradient(180deg, rgba(13,21,54,0.8), rgba(13,21,54,0.35)); }
+    .panel:nth-child(1) { transform: rotateY(-14deg) translateZ(-70px) translateX(-14px); animation-delay: 0s; }
+    .panel:nth-child(2) { transform: rotateY(0deg) translateZ(0px); animation-delay: .6s; }
+    .panel:nth-child(3) { transform: rotateY(14deg) translateZ(-70px) translateX(14px); animation-delay: 1.2s; }
+    @keyframes layerFloat { 0%,100%{ transform: translateY(0) rotateY(var(--ry,0)) translateZ(var(--tz,0)) } 50%{ transform: translateY(-8px) rotateY(var(--ry,0)) translateZ(var(--tz,0)) } }
+
+    .panel img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.06) contrast(1.04); }
+    .panel .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(10,42,102,0.16)); }
+
+    .panel .label { position: absolute; left: 16px; bottom: 16px; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(12,32,80,0.12); color: var(--royal); font-weight: 700; letter-spacing: .5px; }
+    html.dark .panel .label { background: rgba(13,21,54,0.6); color: #e8eeff; border-color: rgba(255,255,255,0.12); }
+
+   
+    .section { padding: clamp(48px, 8vw, 96px) 0; }
+    .section .title { font-family: Cinzel, serif; font-weight: 800; font-size: clamp(26px, 4vw, 42px); margin: 0 0 14px; color: var(--deep); }
+    html.dark .section .title { color: #f3f6ff; }
+    .section .lead { color: var(--muted); max-width: 65ch; }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .tile { grid-column: span 4; border-radius: var(--radius); padding: 24px; background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28)); border: 1px solid rgba(12,32,80,0.12); box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform 240ms ease, box-shadow 240ms ease; }
+    .tile:hover { transform: translateY(-4px); box-shadow: 0 30px 60px rgba(10,42,102,0.18); }
+    @media (max-width: 1024px) { .tile { grid-column: span 6; } }
+    @media (max-width: 680px) { .tile { grid-column: span 12; } }
+
+    .tile h3 { font-family: Cinzel, serif; margin: 8px 0 8px; font-size: 20px; }
+    .tile p { color: var(--muted); margin: 0; }
+    .tile .icon {
+      width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #0a1340; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 20px rgba(212,175,55,0.25);
+    }
+
+   
+    .gallery { margin-top: 28px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .card { position: relative; border-radius: 18px; overflow: hidden; background: #c6d9ff; height: clamp(200px, 22vw, 360px); grid-column: span 4; border: 1px solid rgba(12,32,80,0.12); box-shadow: var(--shadow); transform: translateZ(0); }
+    .card.tall { grid-column: span 8; }
+    .card.wide { grid-column: span 8; }
+    @media (max-width: 920px) { .card, .card.tall, .card.wide { grid-column: span 12; height: 300px; } }
+
+    .card img { position: absolute; inset: 0; width: 110%; height: 110%; object-fit: cover; transform: translate3d(0,0,0) scale(1.02); transition: transform 500ms ease; }
+    .card:hover img { transform: scale(1.08) translateY(-4px); }
+
+    .badge { position: absolute; top: 12px; left: 12px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.65); backdrop-filter: blur(6px); border: 1px solid rgba(12,32,80,0.12); font-weight: 700; color: var(--royal); }
+    html.dark .badge { background: rgba(13,21,54,0.6); color: #e8eeff; border-color: rgba(255,255,255,0.12); }
+
+    .card .info { position: absolute; bottom: 0; inset-inline: 0; padding: 16px; background: linear-gradient(180deg, transparent, rgba(3,9,28,0.75)); color: #fff; }
+    .card .info h4 { margin: 0 0 6px; font-family: Cinzel, serif; letter-spacing: .2px; }
+    .card .info span { opacity: .85; font-size: 14px; }
+
+
+    .case {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; margin-top: 36px;
+    }
+    @media (max-width: 980px) { .case { grid-template-columns: 1fr; } }
+
+    .case .visual { position: sticky; top: 96px; border-radius: 22px; height: min(70vh, 680px); overflow: hidden; border: 1px solid rgba(12,32,80,0.12); box-shadow: var(--shadow); background: #091531; }
+    .case .visual img { width: 100%; height: 100%; object-fit: cover; }
+    .case .steps { display: grid; gap: 18px; }
+    .step { padding: 18px; border-radius: 18px; border: 1px solid rgba(12,32,80,0.12); background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28)); box-shadow: var(--shadow); }
+    html.dark .step { background: linear-gradient(180deg, rgba(13,21,54,0.8), rgba(13,21,54,0.35)); }
+    .step h4 { margin: 0 0 6px; font-family: Cinzel, serif; }
+    .step p { margin: 0; color: var(--muted); }
+    .step[data-image] { cursor: pointer; }
+    .step.active { outline: 2px solid var(--gold); }
+
+
+    .compare { position: relative; border-radius: 22px; overflow: hidden; height: clamp(260px, 42vw, 520px); border: 1px solid rgba(12,32,80,0.12); box-shadow: var(--shadow); }
+    .compare .after, .compare .before { position: absolute; inset: 0; background-position: center; background-size: cover; }
+    .compare .before { clip-path: inset(0 50% 0 0); }
+    .compare .handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--gold); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1); }
+    .compare .knob { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-2)); display: grid; place-items: center; color: #0a1340; font-weight: 800; border: 2px solid rgba(255,255,255,0.7); box-shadow: 0 14px 28px rgba(212,175,55,0.35); user-select: none; }
+
+
+    .marquee { overflow: hidden; border-radius: 14px; border: 1px dashed rgba(12,32,80,0.18); padding: 12px; position: relative; background: linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2)); }
+    html.dark .marquee { background: linear-gradient(90deg, rgba(13,21,54,0.7), rgba(13,21,54,0.5)); border-color: rgba(255,255,255,0.12); }
+    .marquee-track { display: flex; gap: 42px; animation: scrollX 26s linear infinite; }
+    @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .logo-chip { display: grid; place-items: center; min-width: 180px; height: 64px; border-radius: 999px; border: 1px solid rgba(12,32,80,0.12); background: white; color: var(--royal); font-weight: 700; letter-spacing: .8px; box-shadow: var(--shadow); }
+    html.dark .logo-chip { background: #0d1536; color: #d6defa; border-color: rgba(255,255,255,0.12); }
+
+   
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+    .cardish { border-radius: 20px; padding: 18px; border: 1px solid rgba(12,32,80,0.12); background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28)); box-shadow: var(--shadow); }
+    html.dark .cardish { background: linear-gradient(180deg, rgba(13,21,54,0.8), rgba(13,21,54,0.35)); }
+
+    footer { padding: 40px 0 80px; text-align: center; color: var(--muted); }
+
+   
+    .reveal { opacity: 0; transform: translateY(18px); transition: 700ms ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+   
+    .pill { display: inline-block; padding: 8px 12px; border: 1px solid rgba(12,32,80,0.18); border-radius: 999px; background: rgba(255,255,255,0.6); font-weight: 700; color: var(--royal); }
+    html.dark .pill { background: rgba(13,21,54,0.6); color: #e8eeff; border-color: rgba(255,255,255,0.18); }
+
+
+
+
+
+
+  </style>
+</head>
+<body class="blueprint-bg">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header>
+    <div class="container">
+      <div class="row">
+        <a class="logo" href="#" aria-label="Annova Home">
+          <span class="logo-mark">ANNOVA</span>
+          <span class="logo-sub">ARCHITECTURE</span>
+        </a>
+        <nav class="hide-mobile">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#studio">Studio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="actions">
+          <button class="btn cta-ghost" id="themeToggle" title="Toggle theme">Light / Dark</button>
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+
+
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="copy reveal">
+          <h1 class="headline">Dream. Build. <span style="color:var(--gold)">Belong.</span></h1>
+          <p class="subhead">Annova shapes interior architecture that blends precision with poetry. Against all odds, We design residences and boutique spaces that feel timeless, tailored and quietly spectacular.</p>
+          <div class="cta-row">
+            <button class="btn cta-primary">View Signature Projects</button>
+            <button class="btn cta-ghost">Our Process</button>
+          </div>
+          <div style="margin-top:16px">
+            <span class="pill">Interior Architecture</span>
+            <span class="pill">Bespoke Furniture</span>
+            <span class="pill">Lighting Strategy</span>
+          </div>
+        </div>
+        <div class="stack reveal" aria-label="Architectural hero visuals">
+          
+          <figure class="panel" style="--ry:-14deg; --tz:-70px">
+            <img src="Stair Gallery.jpg">
+            <div class="overlay"></div>
+            <figcaption class="label">Stair Gallery</figcaption>
+          </figure>
+          <figure class="panel" style="--ry:0deg; --tz:0px">
+            <img src="JBlue bed.jpg">
+            <div class="overlay"></div>
+            <figcaption class="label">Luminous Living</figcaption>
+          </figure>
+          <figure class="panel" style="--ry:14deg; --tz:-70px">
+            <img src="Royal kitchen.jpg">
+            <div class="overlay"></div>
+            <figcaption class="label">Royal Kitchen</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+   <section id="services" class="section container">
+  <h2 class="title reveal" style="text-align:center;">What We Shape</h2>
+  <p class="lead reveal" style="text-align:center;">Interiors that move with light. Materials that age with grace. Geometry that feels inevitable.</p>
+
+  <div class="grid" style="margin-top:22px; text-align:center;">
+
+    <article class="tile reveal">
+      <div class="icon" aria-hidden="true">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2 2 7v2h1v13h6V14h6v8h6V9h1V7z"/>
+        </svg>
+      </div>
+      <h3>Residential Interiors</h3>
+      <p>Spatial planning, material palettes, and bespoke millwork for refined homes.</p>
+    </article>
+
+    <article class="tile reveal">
+      <div class="icon" aria-hidden="true">
+       
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M9 21h6v-1H9v1Zm0 2h6v-1H9v1ZM12 2a7 7 0 0 0-4 12.75V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.25A7 7 0 0 0 12 2Z"/>
+        </svg>
+      </div>
+      <h3>Lighting Strategy</h3>
+      <p>Layered lighting that sculpts mood from daylighting to custom fixtures.</p>
+    </article>
+
+    <article class="tile reveal">
+      <div class="icon" aria-hidden="true">
+       
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 13V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4h1v6h-2v-2H5v2H3v-6h1Zm2 0h12V9H6v4Z"/>
+        </svg>
+      </div>
+      <h3>Furniture & Styling</h3>
+      <p>Custom furniture, textiles, and art direction that completes the composition.</p>
+    </article>
+  </div>
+</section>
+
+
+    <section id="work" class="section container">
+      <h2 class ="title reveal" style="text-align:center;">Signature Interiors</h2>
+      <p class="lead reveal" style="text-align:center; max-width: 700px;
+  margin: 0 auto;">A selection of work in royal blue and gold; Balanced, warm, and meticulously detailed.</p>
+
+      <div class="gallery" style="margin-top:20px">
+       
+        <figure class="card wide reveal" data-title="Townhouse Salon, 2024">
+          <img src="slide1.jpg">
+          <span class="badge">Residential</span>
+          <figcaption class="info">
+            <h4>Townhouse Salon</h4>
+            <span>Panelled blues, brushed brass, soft light.</span>
+          </figcaption>
+        </figure>
+        <figure class="card reveal" data-title="Atrium Lounge, 2025">
+          <img src="boutique.jpg" >
+          <span class="badge">Boutique</span>
+          <figcaption class="info">
+            <h4>Atrium Lounge</h4>
+            <span>Velvet seating, brass lines, blue stone.</span>
+          </figcaption>
+        </figure>
+        <figure class="card reveal" data-title="Galleria Stair, 2023">
+          <img src="stairs.jpg" >
+          <span class="badge">Circulation</span>
+          <figcaption class="info">
+            <h4>Galleria Stair</h4>
+            <span>Floating steps with golden rail.</span>
+          </figcaption>
+        </figure>
+        <figure class="card tall reveal" data-title="Royal Kitchen, 2025">
+          <img src="Royal kitchen.jpg" >
+          <span class="badge">Kitchen</span>
+          <figcaption class="info">
+            <h4>Royal Kitchen</h4>
+            <span>Indigo lacquer, honed brass, marble.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+   
+    <section class="section container" id="studio">
+      <h2 class="title reveal" style="text-align:center;">Inside a Project</h2>
+      <p class="lead reveal" style="text-align:center; max-width: 700px;
+  margin: 0 auto;">Follow the rhythm of one interior: From the first sketch to the last brass screw.</p>
+
+      <div class="case">
+        <div class="visual reveal">
+          
+          <img id="caseImage" src="blueprint.jpg" />
+        </div>
+        <div class="steps">
+         
+          <article class="step reveal active" data-image="kateryna-hliznitsova-riZe9MU03zg-unsplash.jpg">
+            <h4>1 · Concept & Mood</h4>
+            <p>We define proportion, palette, and material language; Royal blue grounds, golden accents.</p>
+          </article>
+          <article class="step reveal" data-image="amsterdam-city-archives-9tmKEDz03uw-unsplash.jpg">
+            <h4>2 · Plans & Blueprints</h4>
+            <p>We translate intent into precise drawings and joinery details.</p>
+          </article>
+          <article class="step reveal" data-image="ashish-alex-ZqVpq4xv0TQ-unsplash.jpg">
+            <h4>3 · Materials & Light</h4>
+            <p>We tune stone, wood, fabrics and set lighting layers that sculpt atmosphere.</p>
+          </article>
+          <article class="step reveal" data-image="60 Elegant Blue and White Bedroom Design and Decor Ideas.jpg">
+            <h4>4 · Build & Styling</h4>
+            <p>We craft with disciplined detail; Installation, custom furniture, final styling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+   
+    <section class="section container">
+      <h2 class="title reveal"  style="text-align:center;">Before & After</h2>
+      <p class="lead reveal"  style="text-align:center; max-width: 700px;
+  margin: 0 auto;">Compare your raw shell with the finished interior.</p>
+      <div class="compare reveal" id="compare" style="margin-top:20px">
+      
+        <div class="after" style="background-image:url('red-reyes-EPTPmtUhcnY-unsplash.jpg')"></div>
+        <div class="before" style="background-image:url('a87dc0ce-b988-4ff9-afe3-f29adfdece43.jpg')"></div>
+        <div class="handle"></div>
+        <div class="knob" aria-hidden="true">⇆</div>
+      </div>
+    </section>
+
+   
+    <section class="section container">
+      <h2 class="title reveal" style="text-align:center;">Selected Partners & Press</h2>
+      <div class="marquee reveal">
+        <div class="marquee-track">
+         
+          <div class="logo-chip">ARCHI DIGEST</div>
+          <div class="logo-chip">HOUSE & HOME</div>
+          <div class="logo-chip">BLUEPRINT</div>
+          <div class="logo-chip">INTERIOR+DESIGN</div>
+          <div class="logo-chip">ARCHI DIGEST</div>
+          <div class="logo-chip">HOUSE & HOME</div>
+          <div class="logo-chip">BLUEPRINT</div>
+          <div class="logo-chip">INTERIOR+DESIGN</div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="contact" class="section container">
+      <h2 class="title reveal" style="text-align:center;">Let's Design Your Space</h2>
+      <div class="contact">
+        <div class="cardish reveal">
+          <h3 style="font-family: Cinzel, serif; margin-top: 0">Write to Us</h3>
+          <form onsubmit="event.preventDefault(); alert('Thanks! We will get back to you.');">
+            <div style="display:grid; gap:10px; grid-template-columns: 1fr 1fr">
+              <input required placeholder="Your name" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(12,32,80,0.18); background: rgba(255,255,255,0.8)">
+              <input required type="email" placeholder="Email" style="padding:12px 14px; border-radius:12px; border:1px solid rgba(12,32,80,0.18); background: rgba(255,255,255,0.8)">
+            </div>
+            <input placeholder="Project location" style="margin-top:10px; padding:12px 14px; width:100%; border-radius:12px; border:1px solid rgba(12,32,80,0.18); background: rgba(255,255,255,0.8)">
+            <textarea placeholder="Tell us about your interior" rows="5" style="margin-top:10px; padding:12px 14px; width:100%; border-radius:12px; border:1px solid rgba(12,32,80,0.18); background: rgba(255,255,255,0.8)"></textarea>
+            <button class="btn cta-primary" style="margin-top:10px">Send Request</button>
+          </form>
+        </div>
+        <div class="cardish reveal" style="min-height: 320px">
+          <h3 style="font-family: Cinzel, serif; margin-top: 0">Studio</h3>
+          <p class="lead">Annova Interior Architecture Studio<br>Open Mon - Fri (9:00 - 18:00)</p>
+          <p>123 Royal Crescent, Chattogram</p>
+
+          <div style="height:220px; border-radius:14px; border:1px dashed rgba(12,32,80,0.2); display:grid; place-items:center; background:url(Collaborative\ bench\ seating.jpg); color: var(--muted); ">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap">
+      <span class="logo-mark">ANNOVA</span>
+      <span class="logo-sub">INTERIOR ARCHITECTURE</span>
+    </div>
+    <p style="margin-top:10px">© <span id="year"></span> Annova Studio. Crafted in Elegance.</p>
+  </footer>
+
+  <script>
+   
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const stored = localStorage.getItem('annova-theme');
+    if (stored === 'dark') document.documentElement.classList.add('dark');
+
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('annova-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+   
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => io.observe(el));
+
+    
+    const steps = document.querySelectorAll('.step[data-image]');
+    const image = document.getElementById('caseImage');
+    const stepIO = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          steps.forEach(s => s.classList.remove('active'));
+          en.target.classList.add('active');
+          const src = en.target.getAttribute('data-image');
+          if (src) image.src = src;
+        }
+      });
+    }, { threshold: 0.6 });
+    steps.forEach(s => { stepIO.observe(s); s.addEventListener('click', () => s.scrollIntoView({ behavior: 'smooth', block: 'center' })); });
+
+
+    (function() {
+      const wrap = document.getElementById('compare');
+      if (!wrap) return;
+      const before = wrap.querySelector('.before');
+      const handle = wrap.querySelector('.handle');
+      const knob = wrap.querySelector('.knob');
+      let dragging = false;
+
+      function setSplit(x) {
+        const rect = wrap.getBoundingClientRect();
+        let percent = (x - rect.left) / rect.width; percent = Math.max(0, Math.min(1, percent));
+        before.style.clipPath = `inset(0 ${ (1 - percent) * 100 }% 0 0)`;
+        handle.style.left = knob.style.left = `${percent * 100}%`;
+      }
+
+      wrap.addEventListener('pointerdown', (e) => { dragging = true; setSplit(e.clientX); wrap.setPointerCapture(e.pointerId); });
+      wrap.addEventListener('pointermove', (e) => { if (dragging) setSplit(e.clientX); });
+      wrap.addEventListener('pointerup', (e) => { dragging = false; wrap.releasePointerCapture(e.pointerId); });
+     
+      setSplit(wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2);
+      window.addEventListener('resize', () => setSplit(wrap.getBoundingClientRect().left + wrap.getBoundingClientRect().width / 2));
+    })();
+
+    
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const dx = (e.clientX - r.left) / r.width - 0.5;
+        const dy = (e.clientY - r.top) / r.height - 0.5;
+        const img = card.querySelector('img');
+        if (img) img.style.transform = `scale(1.08) translate(${dx * 10}px, ${dy * 10}px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        const img = card.querySelector('img');
+        if (img) img.style.transform = '';
+      });
+    });
+
+  </script>
+</body>
+</html>
